@@ -39,10 +39,10 @@ jobs:
               http://localhost:8092 \
               -o respuesta.html
 
-      - name: mostrar el contenido de la respuesta
+      - name: Comprobar contenido de la página
         run: |
-            grep -q "Mi primera automatización" respuesta.html
-            echo "La página web funciona correctamente"
+          grep -q "Mi primera automatización" respuesta.html
+          echo "La página web funciona correctamente"
 
       - name: Eliminar el contenedor
         if: always()
