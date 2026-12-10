@@ -26,7 +26,7 @@ jobs:
 
       - name: crear un contenedor con la imagen de Apache
         run: |
-          docker run -d --name web-test -p 8090:80 \
+          docker run -d --name web-test -p 8092:80 \
           -v "$GITHUB_WORKSPACE:/usr/local/apache2/htdocs/:ro" \
           httpd:2.4
 
@@ -36,7 +36,7 @@ jobs:
                --retry-connrefused \
                --retry-delay 2 \
                --fail \
-              http://localhost:8090 \
+              http://localhost:8092 \
               -o respuesta.html
 
       - name: mostrar el contenido de la respuesta
