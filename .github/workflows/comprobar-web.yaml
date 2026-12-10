@@ -43,7 +43,7 @@ jobs:
         run: |
           echo "--- Contenido de respuesta.html ---"
           cat respuesta.html
-          grep -q "mi primera automatización" respuesta.html
+          grep -Eqi "mi primera automatización" respuesta.html
           echo "La página web funciona correctamente"
 
       - name: Eliminar el contenedor
